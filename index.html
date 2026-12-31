@@ -53,6 +53,7 @@ footer h2{color:inherit}
 .gulrot{margin-top:88px}.gulrot>p{margin:18px auto 0;max-width:32em}
 .bunn{margin-top:14px}.smaa a{display:inline-block;padding:4px 0}
 .smaa{margin:48px auto 0;max-width:44em;font-size:15px;line-height:1.45;color:#C9DADF}.smaa+.smaa{margin-top:10px}
+details p{margin-top:10px}summary{display:inline-block;padding:8px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
 @media(min-width:600px) and (max-aspect-ratio:1/1){.striper{left:20vw;top:100%}.striper img{width:max(190vw,150vh)}}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
@@ -101,7 +102,14 @@ footer h2{color:inherit}
   <li><a class="folg" href="https://www.tiktok.com/@knifr.app">TikTok</a></li>
   <li><a class="folg" href="https://www.youtube.com/@Knifrapp">YouTube</a></li>
  </ul>
- <p class="smaa"><span data-t="smaa">Maten er laget i 3D med hjelp av KI. Vi bruker ingen informasjonskapsler og teller ikke besøk. Siden ligger hos GitHub, som lagrer IP-adressen din av sikkerhetshensyn.</span> <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="gh">Les om personvern hos GitHub</a></p>
+ <p class="smaa" data-t="smaa">Maten er laget i 3D med hjelp av KI. Vi bruker ingen informasjonskapsler, men teller besøk.</p>
+ <details class="smaa"><summary data-t="pv">Personvern</summary>
+  <p data-t="tell">Vi teller besøk med GoatCounter for å se om folk finner oss, og hvor de kommer fra. Vi ser hvilken side du åpnet, land eller region, nettleser, operativsystem og hvor besøket kom fra. Det rettslige grunnlaget er vår berettigede interesse i å vite om siden blir brukt.</p>
+  <p data-t="ip">GoatCounter bruker IP-adressen til å finne landet. IP-adressen og opplysninger om nettleseren brukes til å kjenne igjen gjentatte besøk. De holdes i minnet i opptil 8 timer og lagres ikke. Tallene lagres uten IP-adresse så lenge vi har siden.</p>
+  <p data-t="nei">Er «Ikke spor» eller Global Privacy Control på i nettleseren, teller vi deg ikke. Du kan også skrive til oss for å protestere, eller be om innsyn, retting, sletting og begrensning. Du kan klage til Datatilsynet.</p>
+  <p data-t="gt">Siden ligger hos GitHub, som lagrer IP-adressen din av sikkerhetshensyn og kan behandle den i USA.</p>
+  <p><a href="https://www.goatcounter.com/privacy" data-t="gc">Les om personvern hos GoatCounter</a><br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="gh">Les om personvern hos GitHub</a></p>
+ </details>
  <p class="smaa"><span data-t="skriv">Spørsmål?</span> <a href="mailto:knifr.app@gmail.com">knifr.app@gmail.com</a></p>
 </footer>
 <script>
@@ -116,8 +124,15 @@ footer h2{color:inherit}
   btittel: 'Flank steak, across the grain', b1: 'Cut along the lines and the meat is tough. Cut across them and the fibres are short and easier to chew.',
   s1: '1. Find the lines in the meat', s2: '2. Place the knife across them', s3: '3. Cut slices 8 to 10 mm thick',
   kommer: 'Follow Knifr', bunn: 'Short films about how to cut, while we make the app',
-  smaa: 'The food is made in 3D with the help of AI. We use no cookies and do not count visits. The page is hosted by GitHub, which stores your IP address for security.',
-  gh: 'Read about privacy at GitHub', skriv: 'Questions?',
+  smaa: 'The food is made in 3D with the help of AI. We use no cookies, but we count visits.',
+  pv: 'Privacy',
+  tell: 'We count visits with GoatCounter to see if people find us, and where they come from. We see which page you opened, your country or region, browser, operating system and where the visit came from. The legal basis is our legitimate interest in knowing whether the page is used.',
+  ip: 'GoatCounter uses your IP address to find your country. Your IP address and browser details are used to recognise repeat visits. They are kept in memory for up to 8 hours and are not stored. The figures are kept without IP addresses for as long as we have the page.',
+  nei: 'If Do Not Track or Global Privacy Control is on in your browser, we do not count you. You can also write to us to object, or to ask for access, correction, erasure and restriction. You can complain to the Norwegian Data Protection Authority or the one in your country.',
+  gt: 'The page is hosted by GitHub, which stores your IP address for security and may process it in the USA.',
+  gc: 'Read about privacy at GoatCounter',
+  gh: 'Read about privacy at GitHub',
+  skriv: 'Questions?',
   navn: 'Knifr. Cut the doubt.', film: 'Flank steak being cut across the grain'
  };
  const NB = {navn: document.title, film: $('film').getAttribute('aria-label')};
@@ -136,6 +151,11 @@ footer h2{color:inherit}
  // Norsk for norsk, dansk og svensk, ellers engelsk
  velg((navigator.languages || [navigator.language]).slice(0, 1).some(l => /^(nb|nn|no|da|sv)/i.test(l)) ? NB : EN);
  $('sprak').onclick = () => velg(T === NB ? EN : NB);
+
+ // Teller besøk hos GoatCounter, men bare på knifr.app og ikke for dem som har bedt om å slippe. ?fra=ig, tt eller yt viser kanalen.
+ const fra = new URLSearchParams(location.search).get('fra');
+ if (/^(www\.)?knifr\.app$/.test(location.hostname) && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl)
+  new Image().src = 'https://knifr.goatcounter.com/count?p=' + encodeURIComponent('/' + (['ig', 'tt', 'yt'].includes(fra) ? fra : '')) + '&r=' + encodeURIComponent(document.referrer) + '&rnd=' + Date.now();
 
  // Filmen spiller av seg selv, men ikke for dem som har bedt om mindre bevegelse
  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $('film').play().catch(() => {});

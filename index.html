@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Knifr. Kutt tvilen.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Knifr er appen som viser hvordan du skjærer kjøtt, fisk, grønnsaker og urter. Under arbeid for iPhone.">
+<meta name="theme-color" content="#054861">
+<meta property="og:title" content="Knifr. Kutt tvilen.">
+<meta property="og:description" content="Appen som viser hvordan du skjærer. Under arbeid for iPhone.">
+<meta property="og:image" content="https://knifr.app/deling.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://knifr.app/">
+<link rel="icon" href="ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon-180.png">
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url(skrift-400.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(skrift-700.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#FEFFFA;color:#404147;font:18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+p,h1,h2{margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button{font:700 17px "Familjen Grotesk",sans-serif;cursor:pointer}
+
+#sprak:focus-visible{outline-color:#FEFFFA;box-shadow:0 0 0 3px #054861}
+
+/* Forsiden: tre snitt åpner hver sin stripe */
+header{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#054861;color:#FEFFFA;--h:29vw;--rom:2.2vw}
+.striper{position:absolute;left:0;top:calc(11vh + 121vw + 115px);transform-origin:0 0;transform:rotate(-47deg)}
+.striper img{position:absolute;left:-40vw;top:calc((var(--h) + var(--rom))*var(--n));width:190vw;height:var(--h);object-fit:cover;animation:snitt .7s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--n)*.35s) backwards}
+@keyframes snitt{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+.ord{position:relative;padding:max(76px,11vh) 24px 0;text-align:center}
+.ord svg{display:block;width:min(66vw,34vh);margin:0 auto 22px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.ord p{margin-top:10px;font-size:18px;line-height:1.35}
+#sprak{position:absolute;z-index:1;top:14px;right:14px;height:44px;padding:0 18px;border:0;border-radius:22px;background:#FEFFFA;color:#054861}
+
+main{max-width:1120px;margin:0 auto;padding:64px 24px;text-align:center}
+.kutt{display:grid;gap:36px;margin:28px 0 0;padding:0;list-style:none}
+.kutt img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+h3{margin:0;color:#054861;font-size:26px;line-height:1.15;letter-spacing:-.015em}
+.kutt h3+p{margin-top:4px}
+h2{color:#054861;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em}
+
+footer{background:#054861;color:#FEFFFA;text-align:center;padding:64px 24px 40px}
+footer h2{color:inherit}
+.folg{display:inline-flex;align-items:center;min-height:52px;margin-top:24px;padding:0 26px;border-radius:26px;background:#FEFFFA;color:#054861;font-weight:700;text-decoration:none}
+.folg:focus-visible{outline-color:#FEFFFA}
+.naar{font-weight:700}
+.kanaler{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:26px 0 0;padding:0;list-style:none}.kanaler .folg{margin:0}
+.biff{display:grid;gap:28px;align-items:center}
+.biff video{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;aspect-ratio:4/5;background:#054861}
+.biff p{margin:18px auto 0;max-width:26em}
+.biff ol{margin:22px auto 0;padding:0;max-width:22em;list-style:none;display:grid;gap:12px}
+.biff li{color:#054861;font-weight:700;font-size:21px;line-height:1.25}
+.gulrot{margin-top:88px}.gulrot>p{margin:18px auto 0;max-width:32em}
+.bunn{margin-top:14px}.smaa a{display:inline-block;padding:4px 0}
+.smaa{margin:48px auto 0;max-width:44em;font-size:15px;line-height:1.45;color:#C9DADF}.smaa+.smaa{margin-top:10px}
+
+@media(min-width:600px) and (max-aspect-ratio:1/1){.striper{left:20vw;top:100%}.striper img{width:max(190vw,150vh)}}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+ header{--h:14.8vw;--rom:1.3vw}
+ .striper{left:36vw;top:100%}
+ .striper img{left:-4vw;width:max(160vh,90vw,1000px)}
+ .ord{position:absolute;left:0;top:0;width:52vw;height:78%;padding:0 0 0 2vw;display:grid;align-content:center}
+ .ord svg{width:min(32vw,62vh);margin-bottom:28px}
+ h1{font-size:clamp(34px,3.6vw,54px)}.ord p{font-size:clamp(18px,1.6vw,23px)}
+}
+@media(min-width:760px){
+ main{padding-block:96px}.biff{grid-template-columns:1fr 1fr;gap:56px}.kutt{grid-template-columns:repeat(3,1fr);gap:32px}
+}
+@media(prefers-reduced-motion:reduce){.striper img{animation:none}}
+</style><noscript><style>#sprak{display:none}</style></noscript></head><body>
+<header>
+ <div class="striper" aria-hidden="true"><img src="kjott.webp" alt="" style="--n:0"><img src="laks.webp" alt="" style="--n:1"><img src="gresslok.webp" alt="" style="--n:2"></div>
+ <button id="sprak" type="button" lang="en">English</button>
+ <div class="ord"><svg viewBox="0 -168.2 369.9 168.2" role="img" aria-label="Knifr"><path fill="#FEFFFA" d="M0.0 0.0L0.0 -150.0L20.0 -150.0L20.0 0.0ZM20.0 -45.0L67.0 -100.0L92.6 -100.0L20.0 -22.0ZM37.0 -49.9L53.0 -63.6L87.4 0.0L64.6 0.0ZM100.4 0.0L100.4 -100.0L120.4 -100.0L120.4 0.0ZM120.4 -70.0L121.5 -73.8L122.8 -77.4L124.1 -80.9L125.5 -84.2L127.1 -87.3L128.7 -90.2L130.4 -92.8L132.2 -95.1L134.2 -97.1L136.2 -98.8L138.4 -100.2L140.6 -101.2L142.9 -101.8L145.4 -102.0L149.7 -101.8L153.8 -101.0L157.6 -99.9L161.0 -98.2L164.2 -96.2L167.1 -93.7L169.7 -90.8L172.0 -87.4L173.9 -83.8L175.5 -79.7L176.8 -75.3L177.7 -70.5L178.2 -65.4L178.4 -60.0L178.4 0.0L158.4 0.0L158.4 -52.0L158.3 -55.6L158.0 -59.0L157.5 -62.3L156.8 -65.4L155.9 -68.3L154.8 -70.9L153.5 -73.4L152.0 -75.5L150.3 -77.4L148.5 -79.0L146.5 -80.3L144.3 -81.2L141.9 -81.8L139.4 -82.0L137.1 -81.7L134.8 -80.8L132.8 -79.4L130.8 -77.4L129.1 -75.0L127.5 -72.1L126.0 -68.8L124.7 -65.0L123.6 -60.9L122.6 -56.5L121.8 -51.7L121.2 -46.7L120.7 -41.5L120.4 -36.0ZM199.4 0.0L199.4 -100.0L219.4 -100.0L219.4 0.0ZM253.4 0.0L253.4 -105.0L253.6 -112.0L254.3 -118.4L255.4 -124.1L257.0 -129.2L259.0 -133.7L261.4 -137.6L264.2 -140.9L267.5 -143.8L271.2 -146.1L275.2 -147.9L279.7 -149.3L284.5 -150.3L289.8 -150.8L295.4 -151.0L309.4 -151.0L297.0 -132.8L293.4 -132.8L290.1 -132.7L287.2 -132.5L284.7 -132.1L282.4 -131.5L280.5 -130.6L278.8 -129.4L277.4 -127.9L276.2 -126.0L275.3 -123.7L274.5 -121.0L274.0 -117.8L273.6 -114.1L273.4 -109.8L273.4 -105.0L273.4 0.0ZM239.4 -83.2L239.4 -100.0L298.4 -100.0L298.4 -83.2ZM309.9 0.0L309.9 -100.0L329.9 -100.0L329.9 0.0ZM329.9 -70.0L331.3 -73.8L333.0 -77.4L334.9 -80.9L337.0 -84.2L339.3 -87.3L341.9 -90.2L344.7 -92.8L347.7 -95.1L350.9 -97.1L354.3 -98.8L357.9 -100.2L361.7 -101.2L365.7 -101.8L369.9 -102.0L357.0 -82.4L354.2 -81.2L351.5 -79.6L348.8 -77.8L346.2 -75.6L343.8 -73.1L341.5 -70.3L339.3 -67.1L337.3 -63.6L335.5 -59.8L333.9 -55.7L332.5 -51.3L331.4 -46.5L330.5 -41.4L329.9 -36.0ZM200.4 -123.9L241.5 -168.2L241.6 -164.0L241.4 -159.7L240.8 -155.5L239.8 -151.3L238.5 -147.0L236.8 -142.8L234.8 -138.7L232.5 -134.6L230.0 -130.5L227.1 -126.6L223.9 -122.7L220.5 -119.0L216.8 -115.4L212.8 -112.0Z"/></svg>
+ <h1 data-t="slagord">Kutt tvilen.</h1>
+ <p data-t="hva">Appen som viser hvordan du skjærer</p>
+  <p class="naar" data-t="naar">Kommer til iPhone</p></div>
+</header>
+<main>
+ <section class="biff">
+  <video id="film" muted loop playsinline controls preload="metadata" poster="biff.jpg" width="896" height="1120" aria-label="Flank steak skjæres på tvers av fibrene"><source src="biff.mp4" type="video/mp4"></video>
+  <div><h2 data-t="btittel">Flank steak på tvers</h2>
+  <p data-t="b1">Skjærer du langs strekene, blir kjøttet seigt. På tvers blir fibrene korte og lettere å tygge.</p>
+  <ol><li data-t="s1">1. Finn strekene i kjøttet</li><li data-t="s2">2. Legg kniven på tvers av dem</li><li data-t="s3">3. Skjær skiver på 8 til 10 mm</li></ol></div>
+ </section>
+ <section class="gulrot">
+ <h2 data-t="tittel">Én gulrot, tre kutt</h2>
+ <p data-t="t1">Størrelsen og fasongen påvirker hvor fort gulroten blir mør, og hvordan den kjennes å spise. Knifr viser hva kuttet heter, hvor store bitene skal være, og hvordan du skjærer det.</p>
+ <ul class="kutt">
+  <li><img src="rondelle.webp" alt="" width="900" height="675" loading="lazy"><h3>Rondelle</h3><p data-t="k1">Runde skiver, 3–4 mm tykke</p></li>
+  <li><img src="julienne.webp" alt="" width="900" height="675" loading="lazy"><h3>Julienne</h3><p data-t="k2">Tynne staver, 2–3 mm tykke og 4–5 cm lange</p></li>
+  <li><img src="brunoise.webp" alt="" width="900" height="675" loading="lazy"><h3>Brunoise</h3><p data-t="k3">Fine terninger, 2–3 mm</p></li>
+ </ul>
+ </section>
+</main>
+<footer>
+ <h2 data-t="kommer">Følg Knifr</h2>
+ <p class="bunn" data-t="bunn">Korte filmer om hvordan du skjærer, mens vi lager appen</p>
+ <ul class="kanaler">
+  <li><a class="folg" href="https://www.instagram.com/knifr.app/">Instagram</a></li>
+  <li><a class="folg" href="https://www.tiktok.com/@knifr.app">TikTok</a></li>
+  <li><a class="folg" href="https://www.youtube.com/@Knifrapp">YouTube</a></li>
+ </ul>
+ <p class="smaa"><span data-t="smaa">Maten er laget i 3D med hjelp av KI. Vi bruker ingen informasjonskapsler og teller ikke besøk. Siden ligger hos GitHub, som lagrer IP-adressen din av sikkerhetshensyn.</span> <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="gh">Les om personvern hos GitHub</a></p>
+ <p class="smaa"><span data-t="skriv">Spørsmål?</span> <a href="mailto:knifr.app@gmail.com">knifr.app@gmail.com</a></p>
+</footer>
+<script>
+{
+ const $ = i => document.getElementById(i);
+ const EN = {
+  slagord: 'Cut the doubt.', hva: 'The app that shows you how to cut',
+  tittel: 'One carrot, three cuts',
+  t1: 'Size and shape affect how quickly the carrot becomes tender, and how it feels to eat. Knifr shows you what the cut is called, how big the pieces should be, and how to cut it.',
+  k1: 'Round slices, 3–4 mm thick', k2: 'Thin sticks, 2–3 mm thick and 4–5 cm long', k3: 'Fine dice, 2–3 mm',
+  naar: 'Coming to iPhone',
+  btittel: 'Flank steak, across the grain', b1: 'Cut along the lines and the meat is tough. Cut across them and the fibres are short and easier to chew.',
+  s1: '1. Find the lines in the meat', s2: '2. Place the knife across them', s3: '3. Cut slices 8 to 10 mm thick',
+  kommer: 'Follow Knifr', bunn: 'Short films about how to cut, while we make the app',
+  smaa: 'The food is made in 3D with the help of AI. We use no cookies and do not count visits. The page is hosted by GitHub, which stores your IP address for security.',
+  gh: 'Read about privacy at GitHub', skriv: 'Questions?',
+  navn: 'Knifr. Cut the doubt.', film: 'Flank steak being cut across the grain'
+ };
+ const NB = {navn: document.title, film: $('film').getAttribute('aria-label')};
+ const tekster = [...document.querySelectorAll('[data-t]')];
+ tekster.forEach(e => NB[e.dataset.t] = e.textContent);
+ let T = NB;
+ const velg = t => {
+  T = t;
+  document.documentElement.lang = t === NB ? 'nb' : 'en';
+  document.title = t.navn;
+  tekster.forEach(e => e.textContent = t[e.dataset.t]);
+  $('film').setAttribute('aria-label', t.film);
+  $('sprak').textContent = t === NB ? 'English' : 'Norsk';
+  $('sprak').lang = t === NB ? 'en' : 'nb';
+ };
+ // Norsk for norsk, dansk og svensk, ellers engelsk
+ velg((navigator.languages || [navigator.language]).slice(0, 1).some(l => /^(nb|nn|no|da|sv)/i.test(l)) ? NB : EN);
+ $('sprak').onclick = () => velg(T === NB ? EN : NB);
+
+ // Filmen spiller av seg selv, men ikke for dem som har bedt om mindre bevegelse
+ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $('film').play().catch(() => {});
+}
+</script>
+</body></html>
